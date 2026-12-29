@@ -9,7 +9,7 @@ export class ReadingError extends Error {
   }
 }
 
-export function parseReadings(text, {decimal = '.'} = {}) {
+function readRows(text, decimal, preservePrecision) {
   if (decimal !== '.' && decimal !== ',') throw new RangeError('Decimal must be "." or ",".');
   const lines = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/);
   const rows = [];
@@ -27,7 +27,8 @@ export function parseReadings(text, {decimal = '.'} = {}) {
           !Number.isFinite(value) || (value === 0 && /[1-9]/.test(mantissa))) {
         throw new ReadingError(lineNumber, column + 1, 'expected a finite number in the chosen decimal format');
       }
-      return value;
+      // Keep the spelling only after the same checks used for numeric readings.
+      return preservePrecision ? normalized : value;
     });
     rows.push({line: lineNumber, values});
   }
@@ -35,6 +36,11 @@ export function parseReadings(text, {decimal = '.'} = {}) {
   return rows;
 }
 
-export function toCsv(text, options) {
-  return parseReadings(text, options).map(({values}) => values.join(',')).join('\n') + '\n';
+export function parseReadings(text, {decimal = '.'} = {}) {
+  return readRows(text, decimal, false);
+}
+
+export function toCsv(text, {decimal = '.', preservePrecision = false} = {}) {
+  if (typeof preservePrecision !== 'boolean') throw new TypeError('preservePrecision must be a boolean.');
+  return readRows(text, decimal, preservePrecision).map(({values}) => values.join(',')).join('\n') + '\n';
 }

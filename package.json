@@ -1,16 +1,19 @@
 {
   "name": "labpaste-tsv",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Validate two-column spreadsheet TSV and convert it to numeric CSV",
   "type": "module",
+  "types": "./index.d.ts",
   "exports": "./index.js",
   "bin": {
     "labpaste": "bin/labpaste.js"
   },
   "files": [
     "index.js",
+    "index.d.ts",
     "bin"
   ],
+  "keywords": ["tsv", "csv", "spreadsheet", "decimal-comma", "measurements"],
   "engines": {
     "node": ">=20"
   },
