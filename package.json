@@ -1,13 +1,25 @@
 {
   "name": "labpaste-tsv",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Validate two-column spreadsheet TSV and convert it to numeric CSV",
   "type": "module",
   "exports": "./index.js",
-  "bin": {"labpaste": "./cli.js"},
-  "files": ["index.js", "cli.js"],
-  "engines": {"node": ">=20"},
+  "bin": {
+    "labpaste": "bin/labpaste.js"
+  },
+  "files": [
+    "index.js",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT",
-  "scripts": {"test": "node --test"},
-  "repository": "github:MarkCNathan/labpaste"
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarkCNathan/labpaste.git"
+  }
 }

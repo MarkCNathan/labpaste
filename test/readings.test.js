@@ -21,7 +21,7 @@ test('rejects empty cells, malformed numbers, overflow and underflow', () => {
   assert.throws(() => parseReadings('\n'), /at least one/);
 });
 test('CLI writes no partial CSV when a later row fails', () => {
-  const result = spawnSync(process.execPath, ['cli.js'], {input: '1\t2\n3\tbad', encoding: 'utf8'});
+  const result = spawnSync(process.execPath, ['bin/labpaste.js'], {input: '1\t2\n3\tbad', encoding: 'utf8'});
   assert.equal(result.status, 2);
   assert.equal(result.stdout, '');
   assert.match(result.stderr, /Line 2, column 2/);

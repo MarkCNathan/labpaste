@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {readFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
-import {toCsv} from './index.js';
+import {toCsv} from '../index.js';
 
 try {
   const {values, positionals} = parseArgs({
