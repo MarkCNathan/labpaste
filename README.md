@@ -4,7 +4,13 @@ Validate two numeric spreadsheet columns before feeding them to a lab script. La
 
 ## Run it
 
-Download the release tarball and install it into your project with `npm install ./labpaste-tsv-0.1.1.tgz`. Run:
+Install from [npm](https://www.npmjs.com/package/labpaste-tsv):
+
+```sh
+npm install labpaste-tsv
+```
+
+Then try a sample:
 
 ```sh
 printf '1,5\t2,75\n3,5\t7,25\n' | npx --no-install labpaste --decimal ,
